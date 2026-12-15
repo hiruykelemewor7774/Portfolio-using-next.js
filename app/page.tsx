@@ -15,7 +15,6 @@ import {
   skills as portfolioSkills,
   socialAccounts as fallbackSocialAccounts,
 } from "@/lib/content";
-import { submitContact } from "./actions/contact";
 import { subscribeToPortfolioContentChanges } from "@/lib/content-events";
 import { SkillIcon } from "@/components/skill-icon";
 import {
@@ -43,6 +42,8 @@ import {
   X,
   Zap,
 } from "lucide-react";
+
+const API_BASE = "https://portfolio-using-next-js-ashen.vercel.app";
 
 const roles = [...portfolioRoles];
 const projects = [...portfolioProjects];
@@ -76,8 +77,19 @@ type PortfolioProject = {
   featured?: boolean;
 };
 type PortfolioSkill = string | { id?: number; name: string; category?: string };
-type PortfolioService = { id?: number | string; title: string; description: string; icon: string };
-type JournalEntry = { id?: number | string; category: string; title: string; excerpt: string; url?: string | null };
+type PortfolioService = {
+  id?: number | string;
+  title: string;
+  description: string;
+  icon: string;
+};
+type JournalEntry = {
+  id?: number | string;
+  category: string;
+  title: string;
+  excerpt: string;
+  url?: string | null;
+};
 type SocialAccount = { id?: number | string; platform: string; url: string };
 const serviceIconMap = { Code2, Layers3, Database } as const;
 
@@ -86,18 +98,28 @@ function getProjectCover(
   savedCover: string | null | undefined,
   index: number,
 ) {
-  const normalizedTitle = typeof title === "string" ? title.trim().toLowerCase() : "";
+  const normalizedTitle =
+    typeof title === "string" ? title.trim().toLowerCase() : "";
   const matchingDefault = projects.find((project) => {
     const defaultTitle = project.title.toLowerCase();
-    return normalizedTitle === defaultTitle || normalizedTitle.startsWith(`${defaultTitle} `);
+    return (
+      normalizedTitle === defaultTitle ||
+      normalizedTitle.startsWith(`${defaultTitle} `)
+    );
   });
-  const isBundledCover = projects.some((project) => project.cover === savedCover);
+  const isBundledCover = projects.some(
+    (project) => project.cover === savedCover,
+  );
 
   if (matchingDefault && (isBundledCover || !savedCover)) {
     return matchingDefault.cover;
   }
 
-  return savedCover || projects[index % projects.length]?.cover || "/project-dashboard.jpg";
+  return (
+    savedCover ||
+    projects[index % projects.length]?.cover ||
+    "/project-dashboard.jpg"
+  );
 }
 
 export default function Page() {
@@ -105,15 +127,23 @@ export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
   const [contactOpen, setContactOpen] = useState(false);
-  const [projectItems, setProjectItems] = useState<PortfolioProject[]>(projects as PortfolioProject[]);
+  const [projectItems, setProjectItems] = useState<PortfolioProject[]>(
+    projects as PortfolioProject[],
+  );
   const [skillItems, setSkillItems] = useState<PortfolioSkill[]>(skills);
   const [experienceItems, setExperienceItems] = useState(experiences);
   const [educationItems, setEducationItems] = useState(educationEntries);
   const [certificateItems, setCertificateItems] = useState(certificates);
   const [profile, setProfile] = useState(fallbackProfile);
-  const [serviceItems, setServiceItems] = useState<PortfolioService[]>([...defaultServices]);
-  const [journalItems, setJournalItems] = useState<JournalEntry[]>([...fallbackJournalEntries]);
-  const [socialItems, setSocialItems] = useState<SocialAccount[]>([...fallbackSocialAccounts]);
+  const [serviceItems, setServiceItems] = useState<PortfolioService[]>([
+    ...defaultServices,
+  ]);
+  const [journalItems, setJournalItems] = useState<JournalEntry[]>([
+    ...fallbackJournalEntries,
+  ]);
+  const [socialItems, setSocialItems] = useState<SocialAccount[]>([
+    ...fallbackSocialAccounts,
+  ]);
   const [siteSettings, setSiteSettings] = useState(fallbackSettings);
   const [contactStatus, setContactStatus] = useState<
     "idle" | "sending" | "success" | "error" | "partial"
@@ -127,15 +157,24 @@ export default function Page() {
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
     try {
-      const result = await submitContact({
-        name: String(form.get("name") ?? ""),
-        email: String(form.get("email") ?? ""),
-        message: String(form.get("message") ?? ""),
+      const response = await fetch(`${API_BASE}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(form.get("name") ?? ""),
+          email: String(form.get("email") ?? ""),
+          message: String(form.get("message") ?? ""),
+        }),
       });
 
-      if (!result.success) {
-        setContactError(result.error);
-        setContactStatus("stored" in result ? "partial" : "error");
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || result.success === false) {
+        setContactError(
+          result.error ||
+            "Could not save your message. Check the server configuration and try again.",
+        );
+        setContactStatus(result.stored ? "partial" : "error");
         return;
       }
 
@@ -160,48 +199,79 @@ export default function Page() {
   useEffect(() => {
     async function loadPortfolioContent() {
       try {
-        const response = await fetch("/api/content", { cache: "no-store" });
+        const response = await fetch(`${API_BASE}/api/content`, {
+          cache: "no-store",
+        });
         if (!response.ok) return;
         const data = await response.json();
 
         if (Array.isArray(data.projects)) {
           setProjectItems(
             data.projects.map((project: any, index: number) => {
-              const normalizedTitle = String(project.title ?? "").trim().toLowerCase();
+              const normalizedTitle = String(project.title ?? "")
+                .trim()
+                .toLowerCase();
               const matchingDefault = projects.find((defaultProject) => {
                 const defaultTitle = defaultProject.title.toLowerCase();
-                return normalizedTitle === defaultTitle || normalizedTitle.startsWith(`${defaultTitle} `);
+                return (
+                  normalizedTitle === defaultTitle ||
+                  normalizedTitle.startsWith(`${defaultTitle} `)
+                );
               });
 
               return {
                 ...project,
-                number: String(project.number ?? project.id ?? index + 1).padStart(2, "0"),
+                number: String(
+                  project.number ?? project.id ?? index + 1,
+                ).padStart(2, "0"),
                 type: project.type ?? "Portfolio project",
                 cover: getProjectCover(project.title, project.cover, index),
-                coverAlt: project.coverAlt ?? matchingDefault?.coverAlt ?? `${project.title ?? "Project"} preview`,
-                result: project.result ?? matchingDefault?.result ?? project.description ?? "Project delivered",
+                coverAlt:
+                  project.coverAlt ??
+                  matchingDefault?.coverAlt ??
+                  `${project.title ?? "Project"} preview`,
+                result:
+                  project.result ??
+                  matchingDefault?.result ??
+                  project.description ??
+                  "Project delivered",
                 stack: Array.isArray(project.stack)
                   ? project.stack
                   : String(project.tech ?? "")
                       .split(",")
                       .map((tag: string) => tag.trim())
                       .filter(Boolean),
-                accent: project.accent ?? matchingDefault?.accent ?? ["emerald", "blue", "amber", "violet"][index % 4],
+                accent:
+                  project.accent ??
+                  matchingDefault?.accent ??
+                  ["emerald", "blue", "amber", "violet"][index % 4],
                 icon:
                   typeof project.icon === "string" &&
-                  Object.prototype.hasOwnProperty.call(projectIconMap, project.icon)
+                  Object.prototype.hasOwnProperty.call(
+                    projectIconMap,
+                    project.icon,
+                  )
                     ? (project.icon as ProjectIconName)
-                    : matchingDefault?.icon ?? ["Layers3", "Database", "HardHat", "Smartphone"][index % 4],
+                    : (matchingDefault?.icon ??
+                      ["Layers3", "Database", "HardHat", "Smartphone"][
+                        index % 4
+                      ]),
               };
             }),
           );
         }
         if (Array.isArray(data.skills)) {
-          setSkillItems(data.skills.map((skill: any) => typeof skill === "string" ? skill : {
-            id: skill.id,
-            name: skill.name,
-            category: skill.category,
-          }));
+          setSkillItems(
+            data.skills.map((skill: any) =>
+              typeof skill === "string"
+                ? skill
+                : {
+                    id: skill.id,
+                    name: skill.name,
+                    category: skill.category,
+                  },
+            ),
+          );
         }
         if (Array.isArray(data.experiences)) {
           setExperienceItems(data.experiences);
@@ -215,7 +285,8 @@ export default function Page() {
         if (data.profile) setProfile(data.profile);
         if (Array.isArray(data.services)) setServiceItems(data.services);
         if (Array.isArray(data.journal)) setJournalItems(data.journal);
-        if (Array.isArray(data.socialAccounts)) setSocialItems(data.socialAccounts);
+        if (Array.isArray(data.socialAccounts))
+          setSocialItems(data.socialAccounts);
         if (data.settings) setSiteSettings(data.settings);
       } catch {
         // Keep the built-in fallback content when the API is unavailable.
@@ -223,7 +294,9 @@ export default function Page() {
     }
 
     void loadPortfolioContent();
-    return subscribeToPortfolioContentChanges(() => void loadPortfolioContent());
+    return subscribeToPortfolioContentChanges(
+      () => void loadPortfolioContent(),
+    );
   }, []);
 
   useEffect(() => {
@@ -289,7 +362,7 @@ export default function Page() {
             {dark ? <Sun /> : <Moon />}
           </button>
           <a className="header-cta" href="#contact" onClick={openContact}>
-            Let&apos;s talk <ArrowUpRight />
+            Let's talk <ArrowUpRight />
           </a>
           <button
             className="menu-toggle"
@@ -306,10 +379,12 @@ export default function Page() {
           <div className="eyebrow">
             <span className="status-dot" /> {profile.role}{" "}
             <span className="eyebrow-line" />
-            <span className="hero-techline">Next.js · NestJS · Prisma · PostgreSQL</span>
+            <span className="hero-techline">
+              Next.js · NestJS · Prisma · PostgreSQL
+            </span>
           </div>
           <h1>
-            Hi, I&apos;m
+            Hi, I'm
             <br />
             <em>{profile.displayName}</em>
           </h1>
@@ -332,14 +407,24 @@ export default function Page() {
           </div>
           <div className="hero-socials" aria-label="Social links">
             {socialItems.map((account) => (
-              <a key={account.id ?? account.platform} href={account.url} target="_blank" rel="noreferrer" aria-label={account.platform}>
+              <a
+                key={account.id ?? account.platform}
+                href={account.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={account.platform}
+              >
                 <Globe2 />
               </a>
             ))}
             <a href={`mailto:${siteSettings.contactEmail}`} aria-label="Email">
               <Mail />
             </a>
-            <a href="#contact" onClick={openContact} aria-label="Send a message">
+            <a
+              href="#contact"
+              onClick={openContact}
+              aria-label="Send a message"
+            >
               <Send />
             </a>
           </div>
@@ -347,7 +432,10 @@ export default function Page() {
         <div className="hero-aside">
           <div className="portrait-halo" />
           <div className="portrait-frame">
-            <img src={profile.portraitUrl} alt={`Portrait of ${profile.displayName}`} />
+            <img
+              src={profile.portraitUrl}
+              alt={`Portrait of ${profile.displayName}`}
+            />
           </div>
           <div className="hero-signature" aria-hidden="true">
             Alemu <span>Kelemework</span>
@@ -356,15 +444,24 @@ export default function Page() {
           <div className="orbit orbit-two" />
           <div className="hero-callout clean-callout">
             <Code2 />
-            <span><strong>Clean Code</strong><small>Best Practices</small></span>
+            <span>
+              <strong>Clean Code</strong>
+              <small>Best Practices</small>
+            </span>
           </div>
           <div className="hero-callout solve-callout">
             <Sparkles />
-            <span><strong>Problem Solver</strong><small>Think &amp; Build</small></span>
+            <span>
+              <strong>Problem Solver</strong>
+              <small>Think & Build</small>
+            </span>
           </div>
           <div className="hero-callout learn-callout">
             <Zap />
-            <span><strong>Fast Learner</strong><small>Always Improving</small></span>
+            <span>
+              <strong>Fast Learner</strong>
+              <small>Always Improving</small>
+            </span>
           </div>
           <div className="hero-terminal">
             <div className="terminal-top">
@@ -379,27 +476,28 @@ export default function Page() {
                 <span className="terminal-variable">developer</span> = {"{"}
               </p>
               <p className="indent">
-                <span className="terminal-key">name</span>: {" "}
-                <span className="terminal-string">&quot;{profile.displayName}&quot;</span>,
+                <span className="terminal-key">name</span>:{" "}
+                <span className="terminal-string">"{profile.displayName}"</span>
+                ,
               </p>
               <p className="indent">
-                <span className="terminal-key">role</span>: {" "}
+                <span className="terminal-key">role</span>:{" "}
                 <span className="terminal-string terminal-role">
-                  &quot;{roles[roleIndex]}&quot;
+                  "{roles[roleIndex]}"
                 </span>
                 ,
               </p>
               <p className="indent">
-                <span className="terminal-key">focus</span>: {" "}
+                <span className="terminal-key">focus</span>:{" "}
                 <span className="terminal-string terminal-focus">
-                  &quot;great products&quot;
+                  "great products"
                 </span>
                 ,
               </p>
               <p className="indent">
-                <span className="terminal-key">status</span>: {" "}
+                <span className="terminal-key">status</span>:{" "}
                 <span className="terminal-string terminal-status">
-                  &quot;open to build&quot;
+                  "open to build"
                 </span>
                 ,
               </p>
@@ -408,11 +506,16 @@ export default function Page() {
             </div>
           </div>
           <div className="hero-stack" aria-label="Core technologies">
-            {["Next.js", "NestJS", "Prisma", "PostgreSQL"].map((skill, index) => (
-              <span key={skill}>
-                <i data-tech={skill.toLowerCase().replace(".", "")}>{["N", "N", "◇", "▤"][index]}</i>{skill}
-              </span>
-            ))}
+            {["Next.js", "NestJS", "Prisma", "PostgreSQL"].map(
+              (skill, index) => (
+                <span key={skill}>
+                  <i data-tech={skill.toLowerCase().replace(".", "")}>
+                    {["N", "N", "◇", "▤"][index]}
+                  </i>
+                  {skill}
+                </span>
+              ),
+            )}
           </div>
           <div className="hero-index">
             01 <span>/</span> 04
@@ -420,15 +523,38 @@ export default function Page() {
         </div>
       </section>
 
-      <a className="scroll-cue" href="#about" aria-label="Scroll down to About me">
+      <a
+        className="scroll-cue"
+        href="#about"
+        aria-label="Scroll down to About me"
+      >
         <span>Scroll Down</span>
         <ArrowDown />
       </a>
-      <div className="hero-stats section-wrap" aria-label="Portfolio highlights">
-        <div><GraduationCap /><strong>10+</strong><span>Projects completed</span></div>
-        <div><Code2 /><strong>4+</strong><span>Years learning</span></div>
-        <div><MapPin /><strong>Addis Ababa</strong><span>Based in Ethiopia</span></div>
-        <div><Star /><strong>{skills.length}+</strong><span>Technologies used</span></div>
+      <div
+        className="hero-stats section-wrap"
+        aria-label="Portfolio highlights"
+      >
+        <div>
+          <GraduationCap />
+          <strong>10+</strong>
+          <span>Projects completed</span>
+        </div>
+        <div>
+          <Code2 />
+          <strong>4+</strong>
+          <span>Years learning</span>
+        </div>
+        <div>
+          <MapPin />
+          <strong>Addis Ababa</strong>
+          <span>Based in Ethiopia</span>
+        </div>
+        <div>
+          <Star />
+          <strong>{skills.length}+</strong>
+          <span>Technologies used</span>
+        </div>
       </div>
 
       <div className="ticker">
@@ -458,12 +584,8 @@ export default function Page() {
             <p>Good software is felt before it is explained.</p>
           </div>
           <div className="about-columns">
-            <p>
-              {profile.aboutPrimary}
-            </p>
-            <p>
-              {profile.aboutSecondary}
-            </p>
+            <p>{profile.aboutPrimary}</p>
+            <p>{profile.aboutSecondary}</p>
           </div>
           <div className="about-meta">
             <div>
@@ -502,7 +624,7 @@ export default function Page() {
         <div className="experience-content">
           <div className="section-heading">
             <h2>
-              Where I&apos;ve
+              Where I've
               <br />
               <span>learned.</span>
             </h2>
@@ -510,7 +632,10 @@ export default function Page() {
           </div>
           <div className="timeline">
             {experienceItems.map((item) => (
-              <div className="timeline-item" key={`${item.period}-${item.organization}`}>
+              <div
+                className="timeline-item"
+                key={`${item.period}-${item.organization}`}
+              >
                 <div className="timeline-date">{item.period}</div>
                 <div>
                   <h3>
@@ -533,7 +658,7 @@ export default function Page() {
         <div className="work-content">
           <div className="section-heading">
             <h2>
-              Things I&apos;ve <span>built.</span>
+              Things I've <span>built.</span>
             </h2>
             <p>Selected work where technology meets intention.</p>
           </div>
@@ -541,8 +666,8 @@ export default function Page() {
             {projectItems.map((project) => {
               const resolvedIcon =
                 typeof project.icon === "string"
-                  ? projectIconMap[project.icon as ProjectIconName] ?? Layers3
-                  : project.icon ?? Layers3;
+                  ? (projectIconMap[project.icon as ProjectIconName] ?? Layers3)
+                  : (project.icon ?? Layers3);
               const Icon = resolvedIcon;
               return (
                 <article
@@ -550,16 +675,29 @@ export default function Page() {
                   key={project.id ?? project.number}
                 >
                   <div className="project-visual">
-                    <img src={project.cover} alt={project.coverAlt} loading="lazy" />
+                    <img
+                      src={project.cover}
+                      alt={project.coverAlt}
+                      loading="lazy"
+                    />
                     <span className="project-category">
-                      {project.number} / {project.type}{project.featured ? " · Featured" : ""}
+                      {project.number} / {project.type}
+                      {project.featured ? " · Featured" : ""}
                     </span>
                     {project.link ? (
-                      <a className="project-external" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}>
+                      <a
+                        className="project-external"
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open ${project.title}`}
+                      >
                         <ArrowUpRight />
                       </a>
                     ) : (
-                      <span className="project-external" aria-hidden="true"><ArrowUpRight /></span>
+                      <span className="project-external" aria-hidden="true">
+                        <ArrowUpRight />
+                      </span>
                     )}
                   </div>
                   <div className="project-details">
@@ -567,21 +705,26 @@ export default function Page() {
                       <Icon />
                     </span>
                     <div className="project-copy">
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <span className="project-result">
-                      <Check /> {project.result}
-                    </span>
-                    <div className="tag-list">
-                      {project.stack.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                      <span className="project-result">
+                        <Check /> {project.result}
+                      </span>
+                      <div className="tag-list">
+                        {project.stack.map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                   {project.link && (
                     <div className="project-card-footer">
-                      <a className="project-view-link" href={project.link} target="_blank" rel="noreferrer">
+                      <a
+                        className="project-view-link"
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         View project <ArrowUpRight />
                       </a>
                     </div>
@@ -612,10 +755,14 @@ export default function Page() {
           </div>
           <div className="service-grid">
             {serviceItems.map((service, index) => {
-              const Icon = serviceIconMap[service.icon as keyof typeof serviceIconMap] ?? Code2;
+              const Icon =
+                serviceIconMap[service.icon as keyof typeof serviceIconMap] ??
+                Code2;
               return (
                 <div key={service.id ?? `${service.title}-${index}`}>
-                  <span className="service-icon"><Icon /></span>
+                  <span className="service-icon">
+                    <Icon />
+                  </span>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                 </div>
@@ -673,7 +820,11 @@ export default function Page() {
                     ? "skill-pill featured"
                     : "skill-pill"
                 }
-                key={typeof skill === "string" ? skill : skill.id ?? `${skill.name}-${index}`}
+                key={
+                  typeof skill === "string"
+                    ? skill
+                    : (skill.id ?? `${skill.name}-${index}`)
+                }
               >
                 {typeof skill === "string" ? (
                   <>
@@ -710,7 +861,10 @@ export default function Page() {
             <p>Foundations that keep my practice curious and rigorous.</p>
           </div>
           {educationItems.map((item) => (
-            <div className="education-card" key={`${item.period}-${item.degree}`}>
+            <div
+              className="education-card"
+              key={`${item.period}-${item.degree}`}
+            >
               <div>
                 <span className="card-kicker">{item.period}</span>
                 <h3>{item.degree}</h3>
@@ -745,13 +899,24 @@ export default function Page() {
           <div className="credential-grid">
             {certificateItems.map((item, index) => (
               <article key={`${item.title}-${index}`}>
-                <span className="credential-mark">{String(index + 1).padStart(2, "0")}</span>
+                <span className="credential-mark">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3>{item.title}</h3>
                 <p>
                   {item.issuer}
                   {item.date ? ` · ${item.date}` : ""}
                 </p>
-                {item.url && <a className="credential-link" href={item.url} target="_blank" rel="noreferrer">View credential <ArrowUpRight /></a>}
+                {item.url && (
+                  <a
+                    className="credential-link"
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View credential <ArrowUpRight />
+                  </a>
+                )}
               </article>
             ))}
           </div>
@@ -777,9 +942,20 @@ export default function Page() {
           <div className="journal-list">
             {journalItems.map((entry, index) => (
               <article key={entry.id ?? entry.title}>
-                <span>{String(index + 1).padStart(2, "0")} · {entry.category.toUpperCase()}</span>
+                <span>
+                  {String(index + 1).padStart(2, "0")} ·{" "}
+                  {entry.category.toUpperCase()}
+                </span>
                 <h3>
-                  {entry.url ? <a href={entry.url} target="_blank" rel="noreferrer">{entry.title} <ArrowUpRight /></a> : <>{entry.title} <ArrowUpRight /></>}
+                  {entry.url ? (
+                    <a href={entry.url} target="_blank" rel="noreferrer">
+                      {entry.title} <ArrowUpRight />
+                    </a>
+                  ) : (
+                    <>
+                      {entry.title} <ArrowUpRight />
+                    </>
+                  )}
                 </h3>
                 <p>{entry.excerpt}</p>
               </article>
@@ -795,13 +971,13 @@ export default function Page() {
               <span className="status-dot" /> Have a project in mind?
             </div>
             <h2>
-              Let&apos;s make
+              Let's make
               <br />
               <em>something useful.</em>
             </h2>
             <p className="contact-copy">
-              Have a question, an idea, or a problem worth solving? I&apos;d
-              love to hear about it.
+              Have a question, an idea, or a problem worth solving? I'd love to
+              hear about it.
             </p>
           </div>
           <button
@@ -839,11 +1015,11 @@ export default function Page() {
             >
               <X />
             </button>
-            <span className="card-kicker">LET&apos;S CONNECT</span>
+            <span className="card-kicker">LET'S CONNECT</span>
             <h2 id="contact-title">Start a conversation.</h2>
             <p>
-              Tell me a little about what you&apos;re building. I&apos;ll get
-              back to you soon.
+              Tell me a little about what you're building. I'll get back to you
+              soon.
             </p>
             {contactStatus === "success" || contactStatus === "partial" ? (
               <div className="contact-success">
@@ -856,7 +1032,7 @@ export default function Page() {
                 <span>
                   {contactStatus === "partial"
                     ? "Your message is stored, but email delivery failed. You do not need to submit it again."
-                    : "Thanks for reaching out. I&apos;ll be in touch soon."}
+                    : "Thanks for reaching out. I'll be in touch soon."}
                 </span>
                 <button
                   className="button button-primary"
@@ -893,14 +1069,13 @@ export default function Page() {
                   <textarea
                     id="contact-message"
                     name="message"
+                    rows={4}
                     required
-                    minLength={10}
-                    rows={5}
                   />
                 </label>
-                {contactStatus === "error" && (
-                  <p className="form-error" role="alert">
-                    {contactError || "Please check your details and try again."}
+                {contactError && (
+                  <p className="contact-error" role="alert">
+                    {contactError}
                   </p>
                 )}
                 <button
@@ -908,34 +1083,13 @@ export default function Page() {
                   type="submit"
                   disabled={contactStatus === "sending"}
                 >
-                  {contactStatus === "sending" ? "Sending…" : "Send message"}{" "}
-                  <Send />
+                  {contactStatus === "sending" ? "Sending..." : "Send message"}
                 </button>
               </form>
             )}
           </section>
         </div>
       )}
-
-      <footer className="site-footer section-wrap">
-        <span>© 2026 Alemu Kelemework</span>
-        <span className="footer-note">
-          <Terminal /> Designed &amp; built with intention
-        </span>
-        <div className="socials">
-          {socialItems.map((account) => (
-            <a key={account.id ?? account.platform} href={account.url} target="_blank" rel="noreferrer" aria-label={account.platform}>
-              <Globe2 />
-            </a>
-          ))}
-          <a href={`mailto:${siteSettings.contactEmail}`} aria-label="Email">
-            <Mail />
-          </a>
-          <a href="#contact" onClick={openContact} aria-label="Send message">
-            <Send />
-          </a>
-        </div>
-      </footer>
     </main>
   );
 }
