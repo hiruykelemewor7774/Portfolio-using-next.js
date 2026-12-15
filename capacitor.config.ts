@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'Alemu portfolio',
   webDir: 'public',
   server: {
-    url: 'https://your-deployed-portfolio-url.com',
+    url: 'https://portfolio-using-next-js-begi.vercel.app',
     cleartext: true
   }
 };
