@@ -20,6 +20,7 @@ This is the personal portfolio for Alemu Kelemework, built with Next.js, TypeScr
 - `BETTER_AUTH_SECRET`: Strong secret used by Better Auth.
 - `BETTER_AUTH_URL`: Public base URL, such as `http://localhost:3000` or your production domain.
 - `NEXT_PUBLIC_SITE_URL`: Public site URL used for metadata, sitemap, and robots.
+- `NEXT_PUBLIC_API_BASE_URL`: Optional API host for a native/mobile build. Leave empty to use the current site.
 - `ADMIN_EMAIL`: Email that is allowed to access the admin dashboard.
 
 ## Admin access

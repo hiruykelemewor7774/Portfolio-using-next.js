@@ -17,7 +17,12 @@ export async function submitContact(input: unknown) {
   const result = contactSchema.safeParse(input)
 
   if (!result.success) {
-    return { success: false as const, error: "Please check your details and try again." }
+    return {
+      success: false as const,
+      stored: false as const,
+      sent: false as const,
+      error: "Please check your details and try again.",
+    }
   }
 
   const apiKey = process.env.RESEND_API_KEY
@@ -27,20 +32,47 @@ export async function submitContact(input: unknown) {
   const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "")
   const hasPartialGmailConfig = Boolean(gmailUser) !== Boolean(gmailAppPassword)
   const canUseGmail = Boolean(gmailUser && gmailAppPassword)
+  const emailText = [
+    "New portfolio contact submission",
+    "",
+    `Name: ${result.data.name}`,
+    `Email: ${result.data.email}`,
+    "",
+    "Message:",
+    result.data.message,
+  ].join("\n")
 
   if (!recipient) {
-    return { success: false as const, error: "Contact email is not configured." }
+    return {
+      success: false as const,
+      stored: false as const,
+      sent: false as const,
+      error: "Contact email is not configured.",
+    }
   }
 
-  await db.insert(contactSubmissions).values(result.data)
-  revalidatePath("/admin")
+  let stored = false
+  try {
+    await db.insert(contactSubmissions).values(result.data)
+    stored = true
+  } catch (error) {
+    console.error("Contact message could not be saved to the database:", error)
+  }
+  if (stored) {
+    try {
+      revalidatePath("/admin")
+    } catch (error) {
+      console.error("Could not refresh the admin contact submissions:", error)
+    }
+  }
 
   try {
     if (hasPartialGmailConfig) {
       return {
         success: false as const,
-        stored: true as const,
-        error: "Your message was saved, but Gmail SMTP setup is incomplete.",
+        stored,
+        sent: false as const,
+        error: "Gmail SMTP setup is incomplete, so your message could not be emailed.",
       }
     }
 
@@ -57,7 +89,7 @@ export async function submitContact(input: unknown) {
         to: recipient,
         replyTo: result.data.email,
         subject: "New portfolio contact submission",
-        text: `Name: ${result.data.name}\nEmail: ${result.data.email}\n\n${result.data.message}`,
+        text: emailText,
       })
     } else if (apiKey && sender && sender.toLowerCase() !== "onboarding@resend.dev") {
       const resend = new Resend(apiKey)
@@ -66,21 +98,34 @@ export async function submitContact(input: unknown) {
         to: recipient,
         replyTo: result.data.email,
         subject: "New portfolio contact submission",
-        text: `Name: ${result.data.name}\nEmail: ${result.data.email}\n\n${result.data.message}`,
+        text: emailText,
       })
 
       if (error) throw error
     } else {
       return {
         success: false as const,
-        stored: true as const,
-        error: "Your message was saved, but email delivery is not configured. Add Gmail SMTP credentials or a verified Resend sender.",
+        stored,
+        sent: false as const,
+        error: "Email delivery is not configured. Add Gmail SMTP credentials or a verified Resend sender.",
       }
     }
   } catch (error) {
     console.error("Contact email delivery failed:", error)
-    return { success: false as const, stored: true as const, error: "Your message was saved, but the email could not be delivered." }
+    return {
+      success: false as const,
+      stored,
+      sent: false as const,
+      error: "Your message could not be emailed. Check the email provider configuration and try again.",
+    }
   }
 
-  return { success: true as const }
+  return {
+    success: true as const,
+    stored,
+    sent: true as const,
+    warning: stored
+      ? undefined
+      : "Your message was emailed, but could not be saved to the portfolio records.",
+  }
 }
