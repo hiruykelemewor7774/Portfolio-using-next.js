@@ -2,7 +2,9 @@ import { betterAuth } from "better-auth"
 import { Pool } from "pg"
 
 const origin = (value?: string) => value ? (value.startsWith("http") ? value : `https://${value}`) : undefined
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.BETTER_AUTH_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || process.env.V0_RUNTIME_URL || "http://localhost:3000"
+const siteUrl = process.env.NODE_ENV === "development"
+  ? "http://localhost:3000"
+  : process.env.NEXT_PUBLIC_SITE_URL || process.env.BETTER_AUTH_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || process.env.V0_RUNTIME_URL || "http://localhost:3000"
 const baseURL = origin(siteUrl)
 const trustedOrigins = [
   "http://localhost:3000",
