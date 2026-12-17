@@ -1135,7 +1135,9 @@ export default function Page() {
         setContactOutcome(
           result.sent ? "sent" : result.stored ? "stored" : null,
         );
-        setContactStatus(result.sent || result.stored ? "partial" : "error");
+        setContactStatus(
+          result.sent || result.stored || result.fallback ? "partial" : "error",
+        );
         if (result.sent) formElement.reset();
         return;
       }

@@ -72,6 +72,7 @@ export async function submitContact(input: unknown) {
         success: false as const,
         stored,
         sent: false as const,
+        fallback: true as const,
         error: "Gmail SMTP setup is incomplete, so your message could not be emailed.",
       }
     }
@@ -107,7 +108,8 @@ export async function submitContact(input: unknown) {
         success: false as const,
         stored,
         sent: false as const,
-        error: "Email delivery is not configured. Add Gmail SMTP credentials or a verified Resend sender.",
+        fallback: true as const,
+        error: "Automatic email delivery is unavailable. Open your email app to send this message.",
       }
     }
   } catch (error) {
@@ -116,7 +118,8 @@ export async function submitContact(input: unknown) {
       success: false as const,
       stored,
       sent: false as const,
-      error: "Your message could not be emailed. Check the email provider configuration and try again.",
+      fallback: true as const,
+      error: "Automatic email delivery is unavailable. Open your email app to send this message.",
     }
   }
 

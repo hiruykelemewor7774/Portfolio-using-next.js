@@ -1480,16 +1480,14 @@ h2 {
   color: #c85a5a;
   font-size: 12px;
 }
-.contact-error,
-.contact-warning {
+.contact-error {
   color: #dc2626;
 }
 .contact-error {
   margin: 0;
   font-size: 13px;
 }
-.dark-mode .contact-error,
-.dark-mode .contact-warning {
+.dark-mode .contact-error {
   color: #ff6b6b;
 }
 .contact-email-fallback {
