@@ -18,6 +18,8 @@ import { AdminContentPages } from "@/components/admin-content-pages"
 import { AdminNotifications } from "@/components/admin-notifications"
 import { AdminProjects } from "@/components/admin-projects"
 import { SignOutButton } from "@/components/sign-out-button"
+export const dynamic = "force-dynamic"
+
 
 const nav = [
   { id: "dashboard", label: "Dashboard" },

@@ -118,8 +118,7 @@ export async function submitContact(input: unknown) {
       success: false as const,
       stored,
       sent: false as const,
-      fallback: true as const,
-      error: "Automatic email delivery is unavailable. Open your email app to send this message.",
+      error: "Your message could not be emailed. Check the email provider configuration and try again.",
     }
   }
 
