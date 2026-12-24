@@ -448,7 +448,7 @@ export default function Page() {
             <span className="status-dot" /> {profile.role}{" "}
             <span className="eyebrow-line" />
             <span className="hero-techline">
-              Next.js \u00b7 NestJS \u00b7 Prisma \u00b7 PostgreSQL
+              Next.js · NestJS · Prisma · PostgreSQL
             </span>
           </div>
           <h1>
@@ -778,7 +778,7 @@ export default function Page() {
                     />
                     <span className="project-category">
                       {project.number} / {project.type}
-                      {project.featured ? " \u00b7 Featured" : ""}
+                      {project.featured ? " · Featured" : ""}
                     </span>
                     {project.link ? (
                       <a
@@ -1001,7 +1001,7 @@ export default function Page() {
                 <h3>{item.title}</h3>
                 <p>
                   {item.issuer}
-                  {item.date ? ` \u00b7 ${item.date}` : ""}
+                  {item.date ? ` · ${item.date}` : ""}
                 </p>
                 {item.url && (
                   <a
@@ -1039,7 +1039,7 @@ export default function Page() {
             {journalItems.map((entry, index) => (
               <article key={entry.id ?? entry.title}>
                 <span>
-                  {String(index + 1).padStart(2, "0")} \u00b7{" "}
+                  {String(index + 1).padStart(2, "0")} ·{" "}
                   {entry.category.toUpperCase()}
                 </span>
                 <h3>
