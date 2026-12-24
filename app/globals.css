@@ -436,7 +436,7 @@ h2 em {
   object-position: center 36%;
   transform: scale(1.12);
   filter: saturate(0.9);
-  opacity: 1;
+  opacity: 5;
   animation: portrait-image-drift 8s ease-in-out infinite alternate;
 }
 .portrait-frame span {
