@@ -286,7 +286,7 @@ export default function Page() {
                 number: String(
                   project.number ?? project.id ?? index + 1,
                 ).padStart(2, "0"),
-                type: project.type ?? "Portfolio project",
+                type: getProjectCategoryLabel(project),
                 cover: getProjectCover(project.title, project.cover, index),
                 coverAlt:
                   project.coverAlt ??
