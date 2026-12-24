@@ -1,14 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getProjectCategoryLabel } from './lib/project-category';
 import { useRef } from "react";
-import { getProjectCategoryLabel } from './lib/project-category';
 import { useRouter } from "next/navigation";
-import { getProjectCategoryLabel } from './lib/project-category';
 
 import {
-import { getProjectCategoryLabel } from './lib/project-category';
   certificates as fallbackCertificates,
   defaultServices,
   educationEntries as fallbackEducationEntries,
@@ -22,12 +18,10 @@ import { getProjectCategoryLabel } from './lib/project-category';
   skills as portfolioSkills,
   socialAccounts as fallbackSocialAccounts,
 } from "@/lib/content";
+import { getProjectCategoryLabel } from './lib/project-category';
 import { subscribeToPortfolioContentChanges } from "@/lib/content-events";
-import { getProjectCategoryLabel } from './lib/project-category';
 import { SkillIcon } from "@/components/skill-icon";
-import { getProjectCategoryLabel } from './lib/project-category';
 import {
-import { getProjectCategoryLabel } from './lib/project-category';
   ArrowDown,
   ArrowUpRight,
   Check,
