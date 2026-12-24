@@ -623,6 +623,15 @@ export default function Page() {
         className="scroll-cue"
         href="#about"
         aria-label="Scroll down to About me"
+        onClick={(e) => {
+          e.preventDefault();
+          const step = Math.max(Math.round(window.innerHeight * 0.75), 320);
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          window.scrollTo({
+            top: Math.min(window.scrollY + step, maxScroll),
+            behavior: "smooth",
+          });
+        }}
       >
         <span>Scroll Down</span>
         <ArrowDown />
