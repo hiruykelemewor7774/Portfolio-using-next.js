@@ -633,8 +633,8 @@ h2 em {
 }
 .hero-stack {
   position: absolute;
-  right: -2%;
-  bottom: 28px;
+  right: 76px;
+  bottom: 86px;
   z-index: 4;
   display: grid;
   gap: 7px;
@@ -810,8 +810,7 @@ h2 em {
 }
 .scroll-cue {
   position: fixed;
-  right: 18px;
-  bottom: 17%;
+  right: 14px; bottom: 52%;
   z-index: 6;
   display: flex;
   flex-direction: column;
