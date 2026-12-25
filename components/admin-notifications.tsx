@@ -81,7 +81,7 @@ export function AdminNotifications({ messages }: { messages: ContactSubmission[]
       {open && (
         <section
           aria-label="Notifications"
-          className="fixed inset-x-3 top-16 z-50 max-h-[min(75dvh,32rem)] overflow-y-auto rounded-xl border bg-background p-3 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 sm:max-w-[calc(100vw-2rem)] pb-6 scroll-pb-6"
+          className="fixed inset-x-3 top-16 z-50 max-h-[min(75dvh,32rem)] overflow-y-auto rounded-xl border bg-background p-3 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full mt-3 w-[min(24rem,calc(100vw-2rem))] rounded-2xl border border-slate-700/70 bg-[#0e1620] shadow-2xl overflow-hidden z-50 sm:mt-2 sm:w-96 sm:max-w-[calc(100vw-2rem)] pb-6 scroll-pb-6"
         >
           <div className="mb-2 flex items-center justify-between gap-3 px-1 flex-wrap min-w-0">
             <div>
