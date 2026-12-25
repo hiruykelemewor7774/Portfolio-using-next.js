@@ -1,5 +1,5 @@
-import { ProjectLikeButton } from "@/components/project-like-button";
 "use client";
+import { ProjectLikeButton } from "@/components/project-like-button";
 
 import { useEffect, useState } from "react";
 import { useRef } from "react";
