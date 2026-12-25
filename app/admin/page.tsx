@@ -41,7 +41,7 @@ function AdminNav({ activeSection }: { activeSection: string }) {
   return (
     <nav className="grid gap-1" aria-label="Admin navigation">
       {nav.map((item) => (
-        <a key={item.id} href={`/admin?section=${item.id}`} aria-current={activeSection === item.id ? "page" : undefined} className={`rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600 ${activeSection === item.id ? "bg-muted font-medium text-foreground" : "text-muted-foreground"}`}>
+        <a key={item.id} href={`/admin?section=${item.id}`} aria-current={activeSection === item.id ? "page" : undefined} className={`rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lime-600 ${activeSection === item.id ? "bg-muted font-medium text-foreground" : "text-muted-foreground"}`}>
           {item.label}
         </a>
       ))}
@@ -148,22 +148,22 @@ export default async function AdminPage({
           </header>
 
           <section id="dashboard" hidden={activeSection !== "dashboard"} className={`${activeSection === "dashboard" ? "grid" : "hidden"} mb-6 scroll-mt-6 gap-3 sm:mb-8 sm:grid-cols-2 xl:grid-cols-4`} aria-label="Portfolio overview">
-            <a href="/admin?section=projects" className="admin-summary-card rounded-xl border bg-background p-4 text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600">
+            <a href="/admin?section=projects" className="admin-summary-card rounded-xl border bg-background p-4 text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lime-600">
               <p className="text-xs text-muted-foreground">Published projects</p>
               <p className="mt-2 text-2xl font-semibold">{projects.length}</p>
               <span className="mt-2 block text-xs text-muted-foreground">Manage projects</span>
             </a>
-            <a href="/admin?section=profile" className="admin-summary-card rounded-xl border bg-background p-4 text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600">
+            <a href="/admin?section=profile" className="admin-summary-card rounded-xl border bg-background p-4 text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lime-600">
               <p className="text-xs text-muted-foreground">Editing mode</p>
               <p className="mt-2 text-2xl font-semibold">Live</p>
               <span className="mt-2 block text-xs text-muted-foreground">Edit portfolio content</span>
             </a>
-            <a href="/" target="_blank" rel="noreferrer" className="admin-summary-card rounded-xl border bg-background p-4 text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600">
+            <a href="/" target="_blank" rel="noreferrer" className="admin-summary-card rounded-xl border bg-background p-4 text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lime-600">
               <p className="text-xs text-muted-foreground">Public site</p>
               <p className="mt-2 text-base font-semibold underline underline-offset-4">View portfolio</p>
               <span className="mt-2 block text-xs text-muted-foreground">Opens in a new tab</span>
             </a>
-            <a href="/admin?section=messages" className="admin-summary-card rounded-xl border bg-background p-4 text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600">
+            <a href="/admin?section=messages" className="admin-summary-card rounded-xl border bg-background p-4 text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lime-600">
               <p className="text-xs text-muted-foreground">Recent messages</p>
               <p className="mt-2 text-2xl font-semibold">{messages.length}</p>
               <span className="mt-2 block truncate text-xs text-muted-foreground">
