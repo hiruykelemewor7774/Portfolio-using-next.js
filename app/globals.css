@@ -2601,3 +2601,16 @@ html.dark .admin-workspace :is(input:not([type="checkbox"]), textarea, select),
   outline: none !important;
   box-shadow: none !important;
 }
+
+.project-actions {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.project-actions .project-external {
+  position: static;
+}
