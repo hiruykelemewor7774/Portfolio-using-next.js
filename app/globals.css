@@ -2575,18 +2575,38 @@ html.dark .admin-workspace aside a:hover,
 .admin-workspace input:not([type="checkbox"]),
 .admin-workspace textarea,
 .admin-workspace select,
+html.dark .admin-workspace input:not([type="checkbox"]),
+html.dark .admin-workspace textarea,
+html.dark .admin-workspace select,
+.admin-workspace.dark-mode input:not([type="checkbox"]),
+.admin-workspace.dark-mode textarea,
+.admin-workspace.dark-mode select {
+  border-width: 1px !important;
+  border-color: rgba(148, 163, 184, 0.14) !important;
+  box-shadow: none !important;
+}
+
 .admin-workspace .admin-item-card,
 .admin-workspace .admin-form-panel,
 .admin-workspace .admin-editor-shell {
-  border-width: 0.5px !important;
+  border-width: 1px !important;
+  border-color: rgba(148, 163, 184, 0.12) !important;
 }
 
 .admin-workspace input:not([type="checkbox"]):focus-visible,
 .admin-workspace textarea:focus-visible,
 .admin-workspace select:focus-visible,
+html.dark .admin-workspace textarea:focus-visible,
+.admin-workspace.dark-mode textarea:focus-visible {
+  outline: 1px solid rgba(39, 134, 75, 0.55) !important;
+  outline-offset: 0px !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: none !important;
+}
+
 .admin-workspace button:focus-visible,
 .admin-workspace a:focus-visible {
-  outline: 1px solid #27864b !important;
-  outline-offset: 1px !important;
+  outline: 1px solid rgba(39, 134, 75, 0.45) !important;
+  outline-offset: 0px !important;
   box-shadow: none !important;
 }
