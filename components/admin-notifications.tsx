@@ -1,6 +1,6 @@
-"use client"
+﻿"use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Bell, Mail, X } from "lucide-react"
 import type { ContactSubmission } from "@/lib/db/schema"
 import {
@@ -9,19 +9,57 @@ import {
   subscribeToAdminMessageReadChanges,
 } from "@/lib/admin-message-read-state"
 
+function playNotificationSound() {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as typeof window & { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext
+    if (!AudioCtx) return
+    const ctx = new AudioCtx()
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = "sine"
+    osc.frequency.setValueAtTime(880, ctx.currentTime)
+    gain.gain.setValueAtTime(0.08, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25)
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start()
+    osc.stop(ctx.currentTime + 0.25)
+  } catch {
+    // Browser may block autoplay before the first user interaction
+  }
+}
+
 export function AdminNotifications({ messages }: { messages: ContactSubmission[] }) {
   const [open, setOpen] = useState(false)
   const [readIds, setReadIds] = useState<number[]>([])
-  const unreadCount = messages.reduce(
-    (count, message) => count + (readIds.includes(message.id) ? 0 : 1),
-    0,
-  )
+  const [hasLoadedReadIds, setHasLoadedReadIds] = useState(false)
+  const prevUnreadCountRef = useRef<number | null>(null)
+
+  const unreadMessages = messages.filter((message) => !readIds.includes(message.id))
+  const unreadCount = unreadMessages.length
 
   useEffect(() => {
-    const updateReadIds = () => setReadIds(getReadAdminMessageIds())
+    const updateReadIds = () => {
+      setReadIds(getReadAdminMessageIds())
+      setHasLoadedReadIds(true)
+    }
     updateReadIds()
     return subscribeToAdminMessageReadChanges(updateReadIds)
   }, [])
+
+  useEffect(() => {
+    if (!hasLoadedReadIds) return
+    if (
+      prevUnreadCountRef.current !== null &&
+      unreadCount > prevUnreadCountRef.current
+    ) {
+      playNotificationSound()
+    }
+    prevUnreadCountRef.current = unreadCount
+  }, [hasLoadedReadIds, unreadCount])
 
   return (
     <div className="relative">
@@ -61,53 +99,50 @@ export function AdminNotifications({ messages }: { messages: ContactSubmission[]
               <X className="size-4" />
             </button>
           </div>
-          {messages.length === 0 ? (
+          {unreadMessages.length === 0 ? (
             <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-              No contact messages yet.
+              {messages.length === 0 ? "No contact messages yet." : "No unread notifications."}
             </p>
           ) : (
             <ul className="grid gap-2">
-              {messages.map((message) => {
-                const isRead = readIds.includes(message.id)
-                return (
-                  <li key={message.id} className="rounded-lg border">
-                    <a
-                      href={`/admin?section=messages&message=${message.id}`}
-                      onClick={() => {
-                        markAdminMessageRead(message.id)
-                        setReadIds(getReadAdminMessageIds())
-                        setOpen(false)
-                      }}
-                      className={`block rounded-lg p-3 text-left transition-colors hover:bg-muted/60 ${isRead ? "opacity-70" : ""}`}
-                    >
-                      <span className="flex items-start gap-2">
-                        <Mail
-                          className={`mt-0.5 size-4 shrink-0 ${isRead ? "text-muted-foreground" : "text-red-600"}`}
-                          aria-hidden="true"
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-center justify-between gap-2 flex-wrap min-w-0">
-                            <span className="block truncate text-sm font-medium">{message.name}</span>
-                            {!isRead && <span className="size-2 shrink-0 rounded-full bg-red-600" aria-label="Unread" />}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-muted-foreground">
-                            {new Intl.DateTimeFormat(undefined, {
-                              dateStyle: "medium",
-                              timeStyle: "short",
-                            }).format(message.createdAt)}
-                          </span>
-                          <span className="mt-1 block line-clamp-2 text-xs text-muted-foreground">
-                            {message.message}
-                          </span>
-                          <span className="mt-2 block text-xs font-medium underline underline-offset-4">
-                            View message
-                          </span>
+              {unreadMessages.map((message) => (
+                <li key={message.id} className="rounded-lg border">
+                  <a
+                    href={`/admin?section=messages&message=${message.id}`}
+                    onClick={() => {
+                      markAdminMessageRead(message.id)
+                      setReadIds(getReadAdminMessageIds())
+                      setOpen(false)
+                    }}
+                    className="block rounded-lg p-3 text-left transition-colors hover:bg-muted/60"
+                  >
+                    <span className="flex items-start gap-2">
+                      <Mail
+                        className="mt-0.5 size-4 shrink-0 text-red-600"
+                        aria-hidden="true"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center justify-between gap-2 flex-wrap min-w-0">
+                          <span className="block truncate text-sm font-medium">{message.name}</span>
+                          <span className="size-2 shrink-0 rounded-full bg-red-600" aria-label="Unread" />
+                        </span>
+                        <span className="mt-0.5 block text-xs text-muted-foreground">
+                          {new Intl.DateTimeFormat(undefined, {
+                            dateStyle: "medium",
+                            timeStyle: "short",
+                          }).format(message.createdAt)}
+                        </span>
+                        <span className="mt-1 block line-clamp-2 text-xs text-muted-foreground">
+                          {message.message}
+                        </span>
+                        <span className="mt-2 block text-xs font-medium underline underline-offset-4">
+                          View message
                         </span>
                       </span>
-                    </a>
-                  </li>
-                )
-              })}
+                    </span>
+                  </a>
+                </li>
+              ))}
             </ul>
           )}
           <a
