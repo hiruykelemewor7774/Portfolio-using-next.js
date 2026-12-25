@@ -2579,6 +2579,19 @@ html.dark .admin-workspace :is(input:not([type="checkbox"]), textarea, select),
   box-shadow: none !important;
 }
 
+.admin-workspace textarea {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  resize: none;
+}
+
+.admin-workspace textarea::-webkit-scrollbar,
+.admin-workspace textarea::-webkit-resizer {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 .admin-workspace :is(.admin-item-card, .admin-form-panel, .admin-editor-shell) {
   border: 1px solid rgba(148, 163, 184, 0.05) !important;
   box-shadow: none !important;
