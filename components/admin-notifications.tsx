@@ -81,7 +81,7 @@ export function AdminNotifications({ messages }: { messages: ContactSubmission[]
       {open && (
         <section
           aria-label="Notifications"
-          className="fixed inset-x-3 top-16 z-50 max-h-[min(75dvh,32rem)] overflow-y-auto rounded-xl border bg-background p-3 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full mt-3 w-[min(24rem,calc(100vw-2rem))] rounded-2xl border border-slate-700/70 bg-[#0e1620] shadow-2xl overflow-hidden z-50 sm:mt-2 sm:w-96 sm:max-w-[calc(100vw-2rem)] pb-6 scroll-pb-6"
+          className="fixed inset-x-3 top-16 z-50 max-h-[min(75dvh,32rem)] overflow-y-auto rounded-xl border bg-background p-3 shadow-xl sm:absolute sm:inset-x-auto sm: sm:top-full mt-3 w-[min(24rem,calc(100vw-2rem))] rounded-2xl border border-slate-700/70 bg-[#0e1620] shadow-2xl overflow-hidden z-50 sm:mt-2 sm:w-96 sm:max-w-[calc(100vw-2rem)] pb-6 scroll-pb-6 fixed top-16 right-6 z-50 w-[min(25rem,calc(100vw-2rem))] max-h-[calc(100vh-5.5rem)] flex flex-col rounded-2xl border border-slate-700/80 bg-[#0d1520]/95 backdrop-blur-md shadow-2xl overflow-hidden"
         >
           <div className="mb-2 flex items-center justify-between gap-3 px-1 flex-wrap min-w-0">
             <div>
@@ -123,7 +123,7 @@ export function AdminNotifications({ messages }: { messages: ContactSubmission[]
                       />
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center justify-between gap-2 flex-wrap min-w-0">
-                          <span className="block truncate text-sm font-medium">{message.name}</span>
+                          <span className="block break-words line-clamp-2 text-sm font-medium">{message.name}</span>
                           <span className="size-2 shrink-0 rounded-full bg-red-600" aria-label="Unread" />
                         </span>
                         <span className="mt-0.5 block text-xs text-muted-foreground">
