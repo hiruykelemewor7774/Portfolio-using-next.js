@@ -2575,7 +2575,7 @@ html.dark .admin-workspace aside a:hover,
 .admin-workspace :is(input:not([type="checkbox"]), textarea, select),
 html.dark .admin-workspace :is(input:not([type="checkbox"]), textarea, select),
 .admin-workspace.dark-mode :is(input:not([type="checkbox"]), textarea, select) {
-  border: 1px solid rgba(148, 163, 184, 0.06) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
   box-shadow: none !important;
 }
 
@@ -2593,7 +2593,7 @@ html.dark .admin-workspace :is(input:not([type="checkbox"]), textarea, select),
 }
 
 .admin-workspace :is(.admin-item-card, .admin-form-panel, .admin-editor-shell) {
-  border: 1px solid rgba(148, 163, 184, 0.05) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
   box-shadow: none !important;
 }
 
