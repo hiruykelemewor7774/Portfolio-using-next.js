@@ -103,6 +103,7 @@ export function AdminProjects({
   const [projectForm, setProjectForm] = useState(emptyProject)
   const [projectEditing, setProjectEditing] = useState<number | null>(null)
   const [projectPending, setProjectPending] = useState(false)
+  const [likersModalProject, setLikersModalProject] = useState<{ id: number; title: string; likes: number } | null>(null)
 
   const [skills, setSkills] = useState(initialSkills)
   const [skillForm, setSkillForm] = useState(emptySkill)
@@ -231,7 +232,7 @@ export function AdminProjects({
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="font-semibold">{item.title}</h4>
                         {item.featured && <span className="rounded border border-lime-600/30 bg-lime-500/10 px-2 py-0.5 text-xs font-medium text-lime-700 dark:text-lime-300">Featured</span>}
-                    <span className="rounded border px-2 py-0.5 text-xs text-muted-foreground">{item.likes ?? 0} likes</span>
+                    <button type="button" onClick={() => setLikersModalProject({ id: item.id, title: item.title, likes: Number(item.likes ?? 0) })} className="rounded border px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent cursor-pointer">{item.likes ?? 0} likes</button>
                       </div>
                       <p className="mt-1 text-sm text-muted-foreground">{item.tech}</p>
                     </div>
@@ -805,6 +806,19 @@ export function AdminProjects({
           </div>
         )}
       </section>
+      {likersModalProject && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setLikersModalProject(null)}>
+          <div className="w-full max-w-md rounded-xl border bg-background p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between gap-2">
+              <h4 className="font-semibold">Likes ? {likersModalProject.title}</h4>
+              <button type="button" onClick={() => setLikersModalProject(null)} className="rounded border px-2 py-1 text-xs">Close</button>
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">Total likes: {likersModalProject.likes}</p>
+            <p className="mt-2 text-xs text-muted-foreground">Individual liker identities are not stored in the database, so per-person names cannot be listed without a DB schema change.</p>
+          </div>
+        </div>
+      )}
+
     </div>
   )
 }
