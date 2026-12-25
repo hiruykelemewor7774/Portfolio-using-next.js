@@ -792,7 +792,9 @@ export default function Page() {
                       {project.featured ? " · Featured" : ""}
                     </span>
                     {project.link ? (
-                      <a
+                      <>
+
+                        <a
                         className="project-external"
                         href={project.link}
                         target="_blank"
@@ -801,7 +803,10 @@ export default function Page() {
                       >
                         <ArrowUpRight />
                       </a>
-                  <ProjectLikeButton projectId={typeof project.id === "number" ? project.id : undefined} initialLikes={typeof project.likes === "number" ? project.likes : 0} />
+
+                        <ProjectLikeButton projectId={typeof project.id === "number" ? project.id : undefined} initialLikes={typeof project.likes === "number" ? project.likes : 0} />
+
+                      </>
                     ) : (
                       <span className="project-external" aria-hidden="true">
                         <ArrowUpRight />
