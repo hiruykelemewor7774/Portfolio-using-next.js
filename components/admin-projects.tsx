@@ -216,10 +216,10 @@ export function AdminProjects({
   return (
     <div className="space-y-8">
       <section id="projects" hidden={activeSection !== "projects"} className={`${sectionClass} scroll-mt-6`}>
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center justify-between gap-3 flex-wrap min-w-0">
           <h3 className="text-xl font-semibold">Projects <span className="text-sm font-normal text-muted-foreground">({projects.length})</span></h3>
         </div>
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid-cols-1 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="grid gap-3">
             {projects.length === 0 ? (
               <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">No projects yet.</p>
@@ -311,7 +311,7 @@ export function AdminProjects({
                 rows={5}
                 required
               />
-              <label className="flex items-center gap-2 text-sm">
+              <label className="flex items-center gap-2 text-sm flex-wrap min-w-0">
                 <input
                   type="checkbox"
                   checked={projectForm.featured}
@@ -342,16 +342,16 @@ export function AdminProjects({
       </section>
 
       <section id="skills" hidden={activeSection !== "skills"} className={`${sectionClass} scroll-mt-6`}>
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center justify-between gap-3 flex-wrap min-w-0">
           <h3 className="text-xl font-semibold">Skills <span className="text-sm font-normal text-muted-foreground">({skills.length})</span></h3>
         </div>
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid-cols-1 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="flex flex-wrap gap-2">
             {skills.length === 0 ? (
               <p className="text-sm text-muted-foreground">No skills yet.</p>
             ) : (
               skills.map((item, index) => (
-                <div key={item.id} className="admin-item-card flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">
+                <div key={item.id} className="admin-item-card flex items-center gap-2 rounded-lg border px-3 py-2 text-sm flex-wrap min-w-0">
                   <span>{item.name}</span>
                   <OrderControls label="skill" index={index} count={skills.length} onMove={(direction) => void moveItem(skills, item.id, direction, setSkills, reorderSkills)} />
                   <button
@@ -412,10 +412,10 @@ export function AdminProjects({
       </section>
 
       <section id="experience" hidden={activeSection !== "experience"} className={`${sectionClass} scroll-mt-6`}>
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center justify-between gap-3 flex-wrap min-w-0">
           <h3 className="text-xl font-semibold">Experience <span className="text-sm font-normal text-muted-foreground">({experiences.length})</span></h3>
         </div>
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid-cols-1 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="grid gap-3">
             {experiences.length === 0 ? (
               <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">No experience yet.</p>
@@ -510,10 +510,10 @@ export function AdminProjects({
       </section>
 
       <section id="education" hidden={activeSection !== "education"} className={`${sectionClass} scroll-mt-6`}>
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center justify-between gap-3 flex-wrap min-w-0">
           <h3 className="text-xl font-semibold">Education <span className="text-sm font-normal text-muted-foreground">({educationEntries.length})</span></h3>
         </div>
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid-cols-1 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="grid gap-3">
             {educationEntries.length === 0 ? (
               <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">No education entries yet.</p>
@@ -616,10 +616,10 @@ export function AdminProjects({
       </section>
 
       <section id="certificates" hidden={activeSection !== "certificates"} className={`${sectionClass} scroll-mt-6`}>
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center justify-between gap-3 flex-wrap min-w-0">
           <h3 className="text-xl font-semibold">Certificates <span className="text-sm font-normal text-muted-foreground">({certifications.length})</span></h3>
         </div>
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid-cols-1 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="grid gap-3">
             {certifications.length === 0 ? (
               <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">No certificates yet.</p>

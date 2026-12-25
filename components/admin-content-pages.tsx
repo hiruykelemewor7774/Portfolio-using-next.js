@@ -212,14 +212,14 @@ export function AdminContentPages({
     return (
       <section className={sectionClass}>
         <SectionHeading title="Profile" />
-        <form onSubmit={submitProfile} className="grid gap-5 lg:grid-cols-2">
+        <form onSubmit={submitProfile} className="grid-cols-1 grid gap-5 lg:grid-cols-2">
           <TextField label="Display name" value={profile.displayName} onChange={(displayName) => setProfile((current) => ({ ...current, displayName }))} />
           <TextField label="Professional role" value={profile.role} onChange={(role) => setProfile((current) => ({ ...current, role }))} />
           <div className="flex flex-wrap items-center gap-4 lg:col-span-2">
             <img src={profile.portraitUrl} alt="Profile portrait preview" className="size-28 rounded-full border object-cover" />
             <div className="grid justify-items-start gap-2">
               <input ref={portraitInput} type="file" accept="image/*" onChange={uploadPortrait} className="sr-only" />
-              <button type="button" onClick={() => portraitInput.current?.click()} className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium">
+              <button type="button" onClick={() => portraitInput.current?.click()} className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium flex-wrap min-w-0">
                 <ImagePlus className="size-4" /> Add image
               </button>
               <p className="text-xs text-muted-foreground">The image appears in the public profile.</p>
@@ -258,13 +258,13 @@ export function AdminContentPages({
     return (
       <section className={sectionClass}>
         <SectionHeading title="Services" count={services.length} />
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid-cols-1 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="grid content-start gap-3">
             {services.length === 0 ? <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">No services yet.</p> : services.map((item, index) => (
               <article key={item.id} className={itemCardClass}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div><h3 className="font-semibold">{item.title}</h3><p className="mt-1 text-sm text-muted-foreground">{item.description}</p></div>
-                  <div className="flex items-center gap-2 text-sm">
+                  <div className="flex items-center gap-2 text-sm flex-wrap min-w-0">
                     <button type="button" title="Move up" aria-label={`Move ${item.title} up`} disabled={index === 0} onClick={() => void moveRecord(services, item.id, -1, setServices, reorderServices)} className="rounded border px-2 py-1 disabled:opacity-40">↑</button>
                     <button type="button" title="Move down" aria-label={`Move ${item.title} down`} disabled={index === services.length - 1} onClick={() => void moveRecord(services, item.id, 1, setServices, reorderServices)} className="rounded border px-2 py-1 disabled:opacity-40">↓</button>
                     <button type="button" className="underline" onClick={() => { setServiceEditing(item.id); setServiceForm({ title: item.title, description: item.description, icon: item.icon as typeof emptyService.icon }) }}>Edit</button>
@@ -290,13 +290,13 @@ export function AdminContentPages({
     return (
       <section className={sectionClass}>
         <SectionHeading title="Journal" count={journal.length} />
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid-cols-1 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="grid content-start gap-3">
             {journal.length === 0 ? <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">No journal entries yet.</p> : journal.map((item, index) => (
               <article key={item.id} className={itemCardClass}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div><p className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{item.category}</p><h3 className="mt-1 font-semibold">{item.title}</h3><p className="mt-1 text-sm text-muted-foreground">{item.excerpt}</p></div>
-                  <div className="flex items-center gap-2 text-sm">
+                  <div className="flex items-center gap-2 text-sm flex-wrap min-w-0">
                     <button type="button" title="Move up" aria-label={`Move ${item.title} up`} disabled={index === 0} onClick={() => void moveRecord(journal, item.id, -1, setJournal, reorderJournalEntries)} className="rounded border px-2 py-1 disabled:opacity-40">↑</button>
                     <button type="button" title="Move down" aria-label={`Move ${item.title} down`} disabled={index === journal.length - 1} onClick={() => void moveRecord(journal, item.id, 1, setJournal, reorderJournalEntries)} className="rounded border px-2 py-1 disabled:opacity-40">↓</button>
                     <button type="button" className="underline" onClick={() => { setJournalEditing(item.id); setJournalForm({ category: item.category, title: item.title, excerpt: item.excerpt, url: item.url ?? "" }) }}>Edit</button>
@@ -323,12 +323,12 @@ export function AdminContentPages({
     return (
       <section className={sectionClass}>
         <SectionHeading title="Social accounts" count={socialAccounts.length} />
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid-cols-1 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="grid content-start gap-3">
             {socialAccounts.length === 0 ? <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">No social accounts yet.</p> : socialAccounts.map((item, index) => (
               <article key={item.id} className={`${itemCardClass} flex flex-wrap items-center justify-between gap-3`}>
                 <div><h3 className="font-semibold">{item.platform}</h3><a href={item.url} target="_blank" rel="noreferrer" className="break-all text-sm text-muted-foreground underline">{item.url}</a></div>
-                <div className="flex items-center gap-2 text-sm">
+                <div className="flex items-center gap-2 text-sm flex-wrap min-w-0">
                   <button type="button" title="Move up" aria-label={`Move ${item.platform} up`} disabled={index === 0} onClick={() => void moveRecord(socialAccounts, item.id, -1, setSocialAccounts, reorderSocialAccounts)} className="rounded border px-2 py-1 disabled:opacity-40">↑</button>
                   <button type="button" title="Move down" aria-label={`Move ${item.platform} down`} disabled={index === socialAccounts.length - 1} onClick={() => void moveRecord(socialAccounts, item.id, 1, setSocialAccounts, reorderSocialAccounts)} className="rounded border px-2 py-1 disabled:opacity-40">↓</button>
                   <button type="button" className="underline" onClick={() => { setSocialEditing(item.id); setSocialForm({ platform: item.platform, url: item.url }) }}>Edit</button>

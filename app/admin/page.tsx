@@ -94,7 +94,7 @@ export default async function AdminPage({
           />
 
           <aside className="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] -translate-x-full overflow-y-auto border-r bg-background p-5 shadow-xl transition-transform duration-200 peer-checked:translate-x-0 md:hidden">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between flex-wrap min-w-0">
               <div>
                 <a href="/" className="text-lg font-semibold tracking-tight">alemu<span className="text-lime-500">.</span>dev</a>
                 <p className="mt-0.5 text-xs text-muted-foreground">Portfolio CMS</p>
@@ -109,7 +109,7 @@ export default async function AdminPage({
             <div className="mt-8"><AdminNav activeSection={activeSection} /></div>
           </aside>
 
-          <div className="sticky top-0 z-30 -mx-4 mb-5 flex items-center justify-between gap-2 border-b bg-background/95 px-2.5 py-2.5 backdrop-blur md:static md:mx-0 md:mb-6 md:border-0 md:bg-transparent md:px-0 md:py-0">
+          <div className="sticky top-0 z-30 -mx-4 mb-5 flex items-center justify-between gap-2 border-b bg-background/95 px-2.5 py-2.5 backdrop-blur md:static md:mx-0 md:mb-6 md:border-0 md:bg-transparent md:px-0 md:py-0 flex-wrap min-w-0">
             <div className="flex min-w-0 items-center gap-2 md:hidden">
               <label
                 htmlFor="mobile-admin-nav-toggle"
@@ -122,7 +122,7 @@ export default async function AdminPage({
               </label>
               <span className="truncate text-xs font-semibold capitalize tracking-wide text-foreground">{activeSection.replace(/-/g, " ")}</span>
             </div>
-            <div className="ml-auto -mr-1.5 flex shrink-0 items-center gap-1.5 sm:mr-0 sm:gap-3">
+            <div className="ml-auto -mr-1.5 flex shrink-0 items-center gap-1.5 sm:mr-0 sm:gap-3 flex-wrap min-w-0">
               <span className="hidden max-w-48 truncate text-xs text-muted-foreground sm:inline">{session.user.email}</span>
               <AdminNotifications messages={messages} />
               <AdminThemeToggle />
