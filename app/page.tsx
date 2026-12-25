@@ -793,27 +793,27 @@ export default function Page() {
                       {project.number} / {project.type}
                       {project.featured ? " · Featured" : ""}
                     </span>
-                    {project.link ? (
-                      <>
-
+                    <div className="project-actions">
+                      <ProjectLikeButton
+                        projectId={typeof project.id === "number" ? project.id : undefined}
+                        initialLikes={typeof project.likes === "number" ? project.likes : 0}
+                      />
+                      {project.link ? (
                         <a
-                        className="project-external"
-                        href={project.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Open ${project.title}`}
-                      >
-                        <ArrowUpRight />
-                      </a>
-
-                        <ProjectLikeButton projectId={typeof project.id === "number" ? project.id : undefined} initialLikes={typeof project.likes === "number" ? project.likes : 0} />
-
-                      </>
-                    ) : (
-                      <span className="project-external" aria-hidden="true">
-                        <ArrowUpRight />
-                      </span>
-                    )}
+                          className="project-external"
+                          href={project.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Open ${project.title}`}
+                        >
+                          <ArrowUpRight />
+                        </a>
+                      ) : (
+                        <span className="project-external" aria-hidden="true">
+                          <ArrowUpRight />
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <div className="project-details">
                     <span className="project-icon">
@@ -842,6 +842,8 @@ export default function Page() {
                       >
                         View project <ArrowUpRight />
                       </a>
+                    <ProjectLikeButton projectId={typeof project.id === "number" ? project.id : undefined} initialLikes={typeof project.likes === "number" ? project.likes : 0} />
+                  
                     </div>
                   )}
                 </article>
