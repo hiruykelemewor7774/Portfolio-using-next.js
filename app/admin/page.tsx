@@ -18,6 +18,7 @@ import { AdminContentPages } from "@/components/admin-content-pages"
 import { AdminNotifications } from "@/components/admin-notifications"
 import { AdminProjects } from "@/components/admin-projects"
 import { SignOutButton } from "@/components/sign-out-button"
+import { AdminThemeToggle } from "@/components/admin-theme-toggle"
 export const dynamic = "force-dynamic"
 
 
@@ -76,31 +77,75 @@ export default async function AdminPage({
   ])
 
   return (
-    <main className="admin-workspace min-h-screen bg-muted/30">
+    <main className="admin-workspace min-h-screen overflow-x-hidden bg-muted/30">
       <div className="mx-auto flex min-h-screen max-w-7xl">
         <aside className="sticky top-0 hidden h-screen w-60 shrink-0 overflow-y-auto overscroll-contain border-r bg-background p-5 md:block">
           <a href="/" className="text-lg font-semibold tracking-tight">alemu<span className="text-lime-500">.</span>dev</a>
           <p className="mt-1 text-xs text-muted-foreground">Portfolio CMS</p>
           <div className="mt-10"><AdminNav activeSection={activeSection} /></div>
         </aside>
-        <div className="min-w-0 flex-1 px-4 py-5 sm:px-8 sm:py-8 lg:px-10 md:h-screen md:overflow-y-auto md:overscroll-contain">
-          <header className="mb-6 flex flex-wrap items-start justify-between gap-4 sm:mb-8 lg:flex-nowrap">
-            <div className="min-w-0">
-              <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Control room</p>
-              <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-4xl">Good morning, {session.user.name || "Alemu"}</h1>
-              <p className="mt-2 max-w-xl text-sm text-muted-foreground">Manage the content that powers your public portfolio.</p>
+        <div className="min-w-0 flex-1 overflow-x-hidden px-4 py-5 pb-24 sm:px-8 sm:py-8 lg:px-10 md:h-screen md:overflow-y-auto md:overscroll-contain">
+          <input id="mobile-admin-nav-toggle" type="checkbox" className="peer sr-only md:hidden" />
+
+          <label
+            htmlFor="mobile-admin-nav-toggle"
+            className="fixed inset-0 z-40 hidden bg-black/40 peer-checked:block md:hidden"
+            aria-label="Close admin navigation"
+          />
+
+          <aside className="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] -translate-x-full overflow-y-auto border-r bg-background p-5 shadow-xl transition-transform duration-200 peer-checked:translate-x-0 md:hidden">
+            <div className="flex items-center justify-between">
+              <div>
+                <a href="/" className="text-lg font-semibold tracking-tight">alemu<span className="text-lime-500">.</span>dev</a>
+                <p className="mt-0.5 text-xs text-muted-foreground">Portfolio CMS</p>
+              </div>
+              <label
+                htmlFor="mobile-admin-nav-toggle"
+                className="cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium hover:bg-muted"
+              >
+                Close
+              </label>
             </div>
-            <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end lg:shrink-0">
+            <div className="mt-8"><AdminNav activeSection={activeSection} /></div>
+          </aside>
+
+          <div className="sticky top-0 z-30 -mx-4 mb-5 flex items-center justify-between gap-2 border-b bg-background/95 px-2.5 py-2.5 backdrop-blur md:static md:mx-0 md:mb-6 md:border-0 md:bg-transparent md:px-0 md:py-0">
+            <div className="flex min-w-0 items-center gap-2 md:hidden">
+              <label
+                htmlFor="mobile-admin-nav-toggle"
+                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border bg-background text-foreground hover:bg-muted"
+                aria-label="Open admin navigation"
+              >
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </label>
+              <span className="truncate text-xs font-semibold capitalize tracking-wide text-foreground">{activeSection.replace(/-/g, " ")}</span>
+            </div>
+            <div className="ml-auto -mr-1.5 flex shrink-0 items-center gap-1.5 sm:mr-0 sm:gap-3">
               <span className="hidden max-w-48 truncate text-xs text-muted-foreground sm:inline">{session.user.email}</span>
               <AdminNotifications messages={messages} />
+              <AdminThemeToggle />
               <SignOutButton />
             </div>
-          </header>
+          </div>
 
-          <details className="mb-6 rounded-xl border bg-background p-4 md:hidden">
-            <summary className="cursor-pointer list-none text-sm font-medium">Open admin navigation</summary>
-            <div className="mt-4"><AdminNav activeSection={activeSection} /></div>
-          </details>
+          <header className="mb-6 sm:mb-8">
+            <div className="min-w-0">
+              <p className="hidden text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground md:block">Control room</p>
+              <h1
+                className="font-bold leading-tight tracking-tight text-foreground md:mt-2"
+                style={{
+                  fontSize: "clamp(1.35rem, 6vw, 2.25rem)",
+                  textShadow: "0 3px 8px rgba(16, 185, 129, 0.25), 0 1px 2px rgba(0, 0, 0, 0.28)",
+                  overflowWrap: "break-word",
+                }}
+              >
+                Good morning, {session.user.name || "Alemu"}
+              </h1>
+              <p className="mt-2 max-w-xl text-sm text-muted-foreground">Manage the content that powers your public portfolio.</p>
+            </div>
+          </header>
 
           <section id="dashboard" hidden={activeSection !== "dashboard"} className={`${activeSection === "dashboard" ? "grid" : "hidden"} mb-6 scroll-mt-6 gap-3 sm:mb-8 sm:grid-cols-2 xl:grid-cols-4`} aria-label="Portfolio overview">
             <a href="/admin?section=projects" className="admin-summary-card rounded-xl border bg-background p-4 text-foreground transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600">

@@ -2147,6 +2147,12 @@ h2 {
 .admin-workspace .admin-summary-card {
   border-color: #dce4d8;
   background: linear-gradient(135deg, #fff 0%, #f5f8ef 100%);
+}
+html.dark .admin-workspace .admin-summary-card,
+.admin-workspace.dark-mode .admin-summary-card {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: linear-gradient(135deg, #101b22 0%, #15242d 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   box-shadow: 0 4px 12px rgba(33, 49, 36, 0.045);
 }
 .admin-workspace .admin-form-panel {
@@ -2387,4 +2393,181 @@ h2 {
   .hero-stats {
     margin-top: 0;
   }
+}
+
+/* Match all admin section headings to the compact Good morning heading size */
+.admin-workspace h2 {
+  font-size: clamp(1.35rem, 6vw, 2.25rem) !important;
+  line-height: 1.2 !important;
+  overflow-wrap: break-word;
+}
+/* Functional dark mode for /admin workspace */
+html.dark .admin-workspace,
+.admin-workspace.dark-mode {
+  background-color: #0b1115 !important;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(43, 190, 82, 0.18), transparent 34%),
+    radial-gradient(ellipse at 0% 88%, rgba(10, 122, 69, 0.18), transparent 38%) !important;
+  color: #f2f4ed !important;
+  color-scheme: dark;
+}
+
+html.dark .admin-workspace [class*="sticky"],
+.admin-workspace.dark-mode [class*="sticky"],
+html.dark .admin-workspace aside,
+.admin-workspace.dark-mode aside {
+  background-color: rgba(16, 27, 34, 0.96) !important;
+  color: #f2f4ed !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html.dark .admin-workspace [class*="sticky"] span,
+.admin-workspace.dark-mode [class*="sticky"] span,
+html.dark .admin-workspace header,
+.admin-workspace.dark-mode header,
+html.dark .admin-workspace h1,
+.admin-workspace.dark-mode h1,
+html.dark .admin-workspace h2,
+.admin-workspace.dark-mode h2,
+html.dark .admin-workspace h3,
+.admin-workspace.dark-mode h3 {
+  background-color: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .admin-workspace .admin-summary-card,
+.admin-workspace.dark-mode .admin-summary-card,
+html.dark .admin-workspace section > div,
+.admin-workspace.dark-mode section > div,
+html.dark .admin-workspace [class*="rounded-xl"].bg-background,
+.admin-workspace.dark-mode [class*="rounded-xl"].bg-background,
+html.dark .admin-workspace [class*="rounded-2xl"].bg-background,
+.admin-workspace.dark-mode [class*="rounded-2xl"].bg-background {
+  background: linear-gradient(135deg, #101b22 0%, #15242d 100%) !important;
+  color: #f2f4ed !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark .admin-workspace .admin-summary-card p,
+html.dark .admin-workspace .admin-summary-card span,
+.admin-workspace.dark-mode .admin-summary-card p,
+.admin-workspace.dark-mode .admin-summary-card span {
+  color: #f2f4ed !important;
+}
+
+html.dark .admin-workspace .text-muted-foreground,
+.admin-workspace.dark-mode .text-muted-foreground {
+  color: #a8b4c2 !important;
+}
+
+html.dark .admin-workspace [class*="bg-red-"],
+.admin-workspace.dark-mode [class*="bg-red-"] {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+html.dark .admin-workspace button,
+.admin-workspace.dark-mode button,
+html.dark .admin-workspace a[class*="border"],
+.admin-workspace.dark-mode a[class*="border"] {
+  background-color: #142028 !important;
+  color: #f2f4ed !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark .admin-workspace input:not([type="checkbox"]),
+html.dark .admin-workspace textarea,
+html.dark .admin-workspace select,
+.admin-workspace.dark-mode input:not([type="checkbox"]),
+.admin-workspace.dark-mode textarea,
+.admin-workspace.dark-mode select {
+  background-color: #101b22 !important;
+  color: #f2f4ed !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+html.dark .admin-workspace label[for="mobile-admin-nav-toggle"],
+.admin-workspace.dark-mode label[for="mobile-admin-nav-toggle"] {
+  background-color: #142028 !important;
+  color: #f2f4ed !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+/* Dark mode for all /admin sidebar sections (Education, Projects, Skills, Experience, Certificates, Messages) */
+html.dark .admin-workspace section,
+.admin-workspace.dark-mode section,
+html.dark .admin-workspace section > div > div,
+.admin-workspace.dark-mode section > div > div,
+html.dark .admin-workspace section [class*="rounded-lg"],
+.admin-workspace.dark-mode section [class*="rounded-lg"],
+html.dark .admin-workspace section [class*="rounded-xl"],
+.admin-workspace.dark-mode section [class*="rounded-xl"],
+html.dark .admin-workspace section [class*="rounded-2xl"],
+.admin-workspace.dark-mode section [class*="rounded-2xl"],
+html.dark .admin-workspace section article,
+.admin-workspace.dark-mode section article,
+html.dark .admin-workspace section li,
+.admin-workspace.dark-mode section li,
+html.dark .admin-workspace [role="dialog"],
+.admin-workspace.dark-mode [role="dialog"] {
+  background-color: #101b22 !important;
+  background-image: none !important;
+  color: #f2f4ed !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+html.dark .admin-workspace section [class*="border-l-"],
+.admin-workspace.dark-mode section [class*="border-l-"] {
+  border-left-color: #84cc16 !important;
+}
+
+html.dark .admin-workspace section h1,
+.admin-workspace.dark-mode section h1,
+html.dark .admin-workspace section h2,
+.admin-workspace.dark-mode section h2,
+html.dark .admin-workspace section h3,
+.admin-workspace.dark-mode section h3,
+html.dark .admin-workspace section h4,
+.admin-workspace.dark-mode section h4,
+html.dark .admin-workspace section strong,
+.admin-workspace.dark-mode section strong {
+  color: #f8fafc !important;
+}
+
+html.dark .admin-workspace section p,
+.admin-workspace.dark-mode section p,
+html.dark .admin-workspace section span,
+.admin-workspace.dark-mode section span,
+html.dark .admin-workspace section label,
+.admin-workspace.dark-mode section label {
+  color: #e2e8f0 !important;
+}
+
+html.dark .admin-workspace section .text-muted-foreground,
+.admin-workspace.dark-mode section .text-muted-foreground {
+  color: #a8b4c2 !important;
+}
+
+html.dark .admin-workspace section button,
+.admin-workspace.dark-mode section button {
+  background-color: #142028 !important;
+  color: #f2f4ed !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* Keep sidebar links legible in dark mode & prevent light flash on section switch */
+html.dark .admin-workspace aside a,
+.admin-workspace.dark-mode aside a,
+html.dark .admin-workspace aside nav a,
+.admin-workspace.dark-mode aside nav a {
+  color: #cbd5e1 !important;
+}
+
+html.dark .admin-workspace aside a[aria-current="page"],
+.admin-workspace.dark-mode aside a[aria-current="page"],
+html.dark .admin-workspace aside a:hover,
+.admin-workspace.dark-mode aside a:hover {
+  color: #f8fafc !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
 }

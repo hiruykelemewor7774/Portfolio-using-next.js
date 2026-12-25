@@ -59,8 +59,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
+        <script
+          id="admin-theme-init"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=localStorage.getItem("admin-theme")==="dark";var r=document.documentElement;r.classList.toggle("dark",d);r.setAttribute("data-theme",d?"dark":"light");}catch(e){}})();`,
+          }}
+        />
         {children}
         <OfflineStatus />
         {process.env.NODE_ENV === 'production' && <Analytics />}
