@@ -2571,3 +2571,22 @@ html.dark .admin-workspace aside a:hover,
   color: #f8fafc !important;
   background-color: rgba(255, 255, 255, 0.08) !important;
 }
+/* hairline-admin-workspace-overrides */
+.admin-workspace input:not([type="checkbox"]),
+.admin-workspace textarea,
+.admin-workspace select,
+.admin-workspace .admin-item-card,
+.admin-workspace .admin-form-panel,
+.admin-workspace .admin-editor-shell {
+  border-width: 0.5px !important;
+}
+
+.admin-workspace input:not([type="checkbox"]):focus-visible,
+.admin-workspace textarea:focus-visible,
+.admin-workspace select:focus-visible,
+.admin-workspace button:focus-visible,
+.admin-workspace a:focus-visible {
+  outline: 1px solid #27864b !important;
+  outline-offset: 1px !important;
+  box-shadow: none !important;
+}
