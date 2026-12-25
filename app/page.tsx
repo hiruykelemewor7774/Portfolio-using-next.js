@@ -467,8 +467,9 @@ export default function Page() {
             </a>
             <a
               className="button button-ghost"
-              href={`${siteSettings.resumeUrl}${siteSettings.resumeUrl.includes("?") ? "&" : "?"}v=20261019-2`}
-              download
+              href="/api/download-cv"
+                target="_blank"
+                rel="noopener noreferrer"
               aria-label="Download CV"
             >
               Download CV <ArrowDown />
@@ -800,6 +801,7 @@ export default function Page() {
                       >
                         <ArrowUpRight />
                       </a>
+                  <ProjectLikeButton projectId={typeof project.id === "number" ? project.id : undefined} initialLikes={typeof project.likes === "number" ? project.likes : 0} />
                     ) : (
                       <span className="project-external" aria-hidden="true">
                         <ArrowUpRight />

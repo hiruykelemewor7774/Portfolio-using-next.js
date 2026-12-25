@@ -231,6 +231,7 @@ export function AdminProjects({
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="font-semibold">{item.title}</h4>
                         {item.featured && <span className="rounded border border-lime-600/30 bg-lime-500/10 px-2 py-0.5 text-xs font-medium text-lime-700 dark:text-lime-300">Featured</span>}
+                    <span className="rounded border px-2 py-0.5 text-xs text-muted-foreground">{item.likes ?? 0} likes</span>
                       </div>
                       <p className="mt-1 text-sm text-muted-foreground">{item.tech}</p>
                     </div>

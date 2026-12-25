@@ -28,7 +28,8 @@ export const account = pgTable("account", {
 
 export const verification = pgTable("verification", { id: text("id").primaryKey(), identifier: text("identifier").notNull(), value: text("value").notNull(), expiresAt: timestamp("expiresAt", { withTimezone: true }).notNull(), createdAt: timestamp("createdAt", { withTimezone: true }).defaultNow(), updatedAt: timestamp("updatedAt", { withTimezone: true }).defaultNow() })
 
-export const projects = pgTable("projects", { id: serial("id").primaryKey(), title: text("title").notNull(), description: text("description").notNull(), tech: text("tech").notNull(), link: text("link"), cover: text("cover"), featured: boolean("featured").notNull().default(false), sortOrder: integer("sortOrder").notNull().default(0), createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(), updatedAt: timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow() })
+export const projects = pgTable("projects", { id: serial("id").primaryKey(), title: text("title").notNull(), description: text("description").notNull(), tech: text("tech").notNull(), link: text("link"), cover: text("cover"), featured: boolean("featured").notNull().default(false),
+  likes: integer("likes").notNull().default(0), sortOrder: integer("sortOrder").notNull().default(0), createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(), updatedAt: timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow() })
 
 export const skills = pgTable("skills", {
   id: serial("id").primaryKey(),
