@@ -2572,41 +2572,28 @@ html.dark .admin-workspace aside a:hover,
   background-color: rgba(255, 255, 255, 0.08) !important;
 }
 /* hairline-admin-workspace-overrides */
-.admin-workspace input:not([type="checkbox"]),
-.admin-workspace textarea,
-.admin-workspace select,
-html.dark .admin-workspace input:not([type="checkbox"]),
-html.dark .admin-workspace textarea,
-html.dark .admin-workspace select,
-.admin-workspace.dark-mode input:not([type="checkbox"]),
-.admin-workspace.dark-mode textarea,
-.admin-workspace.dark-mode select {
-  border-width: 1px !important;
-  border-color: rgba(148, 163, 184, 0.14) !important;
+.admin-workspace :is(input:not([type="checkbox"]), textarea, select),
+html.dark .admin-workspace :is(input:not([type="checkbox"]), textarea, select),
+.admin-workspace.dark-mode :is(input:not([type="checkbox"]), textarea, select) {
+  border: 1px solid rgba(148, 163, 184, 0.1) !important;
   box-shadow: none !important;
 }
 
-.admin-workspace .admin-item-card,
-.admin-workspace .admin-form-panel,
-.admin-workspace .admin-editor-shell {
-  border-width: 1px !important;
-  border-color: rgba(148, 163, 184, 0.12) !important;
+.admin-workspace :is(.admin-item-card, .admin-form-panel, .admin-editor-shell) {
+  border: 1px solid rgba(148, 163, 184, 0.08) !important;
 }
 
-.admin-workspace input:not([type="checkbox"]):focus-visible,
-.admin-workspace textarea:focus-visible,
-.admin-workspace select:focus-visible,
-html.dark .admin-workspace textarea:focus-visible,
-.admin-workspace.dark-mode textarea:focus-visible {
-  outline: 1px solid rgba(39, 134, 75, 0.55) !important;
+.admin-workspace :is(input:not([type="checkbox"]), textarea, select):is(:focus, :focus-visible),
+html.dark .admin-workspace :is(input:not([type="checkbox"]), textarea, select):is(:focus, :focus-visible),
+.admin-workspace.dark-mode :is(input:not([type="checkbox"]), textarea, select):is(:focus, :focus-visible) {
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  outline: 1px solid rgba(39, 134, 75, 0.35) !important;
   outline-offset: 0px !important;
-  border-color: rgba(148, 163, 184, 0.28) !important;
   box-shadow: none !important;
 }
 
-.admin-workspace button:focus-visible,
-.admin-workspace a:focus-visible {
-  outline: 1px solid rgba(39, 134, 75, 0.45) !important;
+.admin-workspace :is(button, a):is(:focus, :focus-visible) {
+  outline: 1px solid rgba(39, 134, 75, 0.3) !important;
   outline-offset: 0px !important;
   box-shadow: none !important;
 }
