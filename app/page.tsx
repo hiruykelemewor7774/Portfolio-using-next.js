@@ -1,3 +1,4 @@
+import { ProjectLikeButton } from "@/components/project-like-button";
 "use client";
 
 import { useEffect, useState } from "react";
@@ -79,6 +80,7 @@ type PortfolioProject = {
   icon?: ProjectIconName | React.ComponentType<{ className?: string }>;
   link?: string | null;
   featured?: boolean;
+  likes?: number;
 };
 type PortfolioSkill = string | { id?: number; name: string; category?: string };
 type PortfolioService = {
